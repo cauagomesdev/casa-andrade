@@ -1,0 +1,155 @@
+
+<style>
+#erd { padding: 1rem 0; }
+#erd svg { width: 100%; }
+</style>
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Diagrama entidade-relacionamento do banco de dados da Casa Andrade</h2>
+<div id="erd"></div>
+<script type="module">
+import mermaid from 'https://esm.sh/mermaid@11/dist/mermaid.esm.min.mjs';
+const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+await document.fonts.ready;
+mermaid.initialize({
+  startOnLoad: false,
+  theme: 'base',
+  fontFamily: '"Anthropic Sans", sans-serif',
+  themeVariables: {
+    darkMode: dark,
+    fontSize: '13px',
+    fontFamily: '"Anthropic Sans", sans-serif',
+    lineColor: dark ? '#9c9a92' : '#73726c',
+    textColor: dark ? '#c2c0b6' : '#3d3d3a',
+  },
+});
+
+const diagram = `erDiagram
+  usuarios {
+    int id PK
+    string nome
+    string email
+    string senha_hash
+    string perfil
+    bool ativo
+    datetime criado_em
+  }
+  categorias {
+    int id PK
+    string nome
+    string descricao
+  }
+  fornecedores {
+    int id PK
+    string nome
+    string telefone
+    string email
+  }
+  produtos {
+    int id PK
+    string nome
+    string descricao
+    int categoria_id FK
+    int fornecedor_id FK
+    decimal preco_custo
+    decimal preco_venda
+    int quantidade_atual
+    int quantidade_minima
+    string unidade
+    bool ativo
+    datetime criado_em
+    datetime atualizado_em
+  }
+  vendas {
+    int id PK
+    int usuario_id FK
+    decimal total
+    string forma_pagamento
+    decimal troco
+    datetime criado_em
+  }
+  itens_venda {
+    int id PK
+    int venda_id FK
+    int produto_id FK
+    int quantidade
+    decimal preco_unitario
+    decimal subtotal
+  }
+  pedidos {
+    int id PK
+    int fornecedor_id FK
+    int usuario_id FK
+    decimal total
+    string status
+    datetime criado_em
+    datetime entregue_em
+  }
+  itens_pedido {
+    int id PK
+    int pedido_id FK
+    int produto_id FK
+    int quantidade
+    decimal preco_custo
+    decimal subtotal
+  }
+  movimentacoes_estoque {
+    int id PK
+    int produto_id FK
+    int usuario_id FK
+    string tipo
+    int quantidade
+    string motivo
+    datetime criado_em
+  }
+  fluxo_caixa {
+    int id PK
+    int usuario_id FK
+    string tipo
+    string categoria
+    decimal valor
+    string descricao
+    string referencia_tipo
+    int referencia_id
+    datetime criado_em
+  }
+
+  usuarios ||--o{ vendas : "realiza"
+  usuarios ||--o{ pedidos : "cria"
+  usuarios ||--o{ movimentacoes_estoque : "registra"
+  usuarios ||--o{ fluxo_caixa : "registra"
+  categorias ||--o{ produtos : "classifica"
+  fornecedores ||--o{ produtos : "fornece"
+  fornecedores ||--o{ pedidos : "recebe"
+  produtos ||--o{ itens_venda : "aparece em"
+  produtos ||--o{ itens_pedido : "aparece em"
+  produtos ||--o{ movimentacoes_estoque : "rastreado em"
+  vendas ||--|{ itens_venda : "contém"
+  pedidos ||--|{ itens_pedido : "contém"
+`;
+
+const { svg } = await mermaid.render('erd-svg', diagram);
+document.getElementById('erd').innerHTML = svg;
+
+document.querySelectorAll('#erd svg .node').forEach(node => {
+  const firstPath = node.querySelector('path[d]');
+  if (!firstPath) return;
+  const d = firstPath.getAttribute('d');
+  const nums = d.match(/-?[\d.]+/g)?.map(Number);
+  if (!nums || nums.length < 8) return;
+  const xs = [nums[0], nums[2], nums[4], nums[6]];
+  const ys = [nums[1], nums[3], nums[5], nums[7]];
+  const x = Math.min(...xs), y = Math.min(...ys);
+  const w = Math.max(...xs) - x, h = Math.max(...ys) - y;
+  const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+  rect.setAttribute('x', x); rect.setAttribute('y', y);
+  rect.setAttribute('width', w); rect.setAttribute('height', h);
+  rect.setAttribute('rx', '8');
+  for (const a of ['fill', 'stroke', 'stroke-width', 'class', 'style']) {
+    if (firstPath.hasAttribute(a)) rect.setAttribute(a, firstPath.getAttribute(a));
+  }
+  firstPath.replaceWith(rect);
+});
+
+document.querySelectorAll('#erd svg .row-rect-odd path, #erd svg .row-rect-even path').forEach(p => {
+  p.setAttribute('stroke', 'none');
+});
+</script>

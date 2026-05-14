@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Banco de Dados — Casa Andrade</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f0f2f5; padding: 32px 24px; color: #1a1a1a; }
+  h1 { text-align: center; font-size: 24px; margin-bottom: 6px; color: #1a1a1a; }
+  .subtitle { text-align: center; color: #666; font-size: 14px; margin-bottom: 32px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .table-card { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.10); }
+  .table-header { padding: 12px 16px; font-weight: bold; font-size: 15px; color: #fff; letter-spacing: 0.3px; }
+  .table-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 16px; border-top: 1px solid #f0f0f0; font-size: 13px; }
+  .table-row:nth-child(even) { background: #fafafa; }
+  .col-name { font-weight: 500; color: #222; }
+  .col-type { color: #888; font-size: 12px; font-family: monospace; }
+  .badge { font-size: 10px; font-weight: bold; padding: 2px 6px; border-radius: 4px; margin-left: 6px; }
+  .pk { background: #fff3cd; color: #856404; }
+  .fk { background: #cff4fc; color: #055160; }
+
+  /* Colors per table */
+  .c-usuarios   { background: #4361ee; }
+  .c-categorias { background: #7209b7; }
+  .c-fornecedores{ background: #3a0ca3; }
+  .c-produtos    { background: #f72585; }
+  .c-vendas      { background: #e85d04; }
+  .c-itens-venda { background: #dc2f02; }
+  .c-pedidos     { background: #0077b6; }
+  .c-itens-pedido{ background: #0096c7; }
+  .c-movimentacoes{ background: #2d6a4f; }
+  .c-fluxo       { background: #1b4332; }
+
+  /* Relationships section */
+  .rel-section { margin-top: 40px; }
+  .rel-section h2 { font-size: 18px; margin-bottom: 16px; color: #333; }
+  .rel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 12px; }
+  .rel-card { background: #fff; border-radius: 8px; padding: 14px 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); display: flex; align-items: flex-start; gap: 12px; }
+  .rel-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+  .rel-text { font-size: 13px; line-height: 1.6; }
+  .rel-title { font-weight: bold; color: #222; font-size: 14px; }
+  .rel-desc { color: #555; }
+
+  /* Legend */
+  .legend { display: flex; gap: 20px; justify-content: center; margin-bottom: 24px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 13px; color: #444; }
+  .legend-badge { font-size: 10px; font-weight: bold; padding: 2px 7px; border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<h1>🗄️ Banco de Dados — Casa Andrade</h1>
+<p class="subtitle">Modelo de dados do sistema de gestão interna</p>
+
+<div class="legend">
+  <div class="legend-item"><span class="legend-badge pk">PK</span> Chave Primária (ID único)</div>
+  <div class="legend-item"><span class="legend-badge fk">FK</span> Chave Estrangeira (ligação com outra tabela)</div>
+</div>
+
+<div class="grid">
+
+  <!-- USUARIOS -->
+  <div class="table-card">
+    <div class="table-header c-usuarios">👤 usuarios</div>
+    <div class="table-row"><span class="col-name">id<span class="badge pk">PK</span></span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">nome</span><span class="col-type">varchar</span></div>
+    <div class="table-row"><span class="col-name">email</span><span class="col-type">varchar</span></div>
+    <div class="table-row"><span class="col-name">senha_hash</span><span class="col-type">varchar</span></div>
+    <div class="table-row"><span class="col-name">perfil</span><span class="col-type">admin | gerente | caixa</span></div>
+    <div class="table-row"><span class="col-name">ativo</span><span class="col-type">boolean</span></div>
+    <div class="table-row"><span class="col-name">criado_em</span><span class="col-type">datetime</span></div>
+  </div>
+
+  <!-- CATEGORIAS -->
+  <div class="table-card">
+    <div class="table-header c-categorias">🏷️ categorias</div>
+    <div class="table-row"><span class="col-name">id<span class="badge pk">PK</span></span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">nome</span><span class="col-type">varchar</span></div>
+    <div class="table-row"><span class="col-name">descricao</span><span class="col-type">text</span></div>
+  </div>
+
+  <!-- FORNECEDORES -->
+  <div class="table-card">
+    <div class="table-header c-fornecedores">🏭 fornecedores</div>
+    <div class="table-row"><span class="col-name">id<span class="badge pk">PK</span></span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">nome</span><span class="col-type">varchar</span></div>
+    <div class="table-row"><span class="col-name">telefone</span><span class="col-type">varchar</span></div>
+    <div class="table-row"><span class="col-name">email</span><span class="col-type">varchar</span></div>
+  </div>
+
+  <!-- PRODUTOS -->
+  <div class="table-card">
+    <div class="table-header c-produtos">📦 produtos</div>
+    <div class="table-row"><span class="col-name">id<span class="badge pk">PK</span></span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">nome</span><span class="col-type">varchar</span></div>
+    <div class="table-row"><span class="col-name">descricao</span><span class="col-type">text</span></div>
+    <div class="table-row"><span class="col-name">categoria_id<span class="badge fk">FK</span></span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">fornecedor_id<span class="badge fk">FK</span></span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">preco_custo</span><span class="col-type">decimal(10,2)</span></div>
+    <div class="table-row"><span class="col-name">preco_venda</span><span class="col-type">decimal(10,2)</span></div>
+    <div class="table-row"><span class="col-name">quantidade_atual</span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">quantidade_minima</span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">unidade</span><span class="col-type">un | cx | kg | m</span></div>
+    <div class="table-row"><span class="col-name">ativo</span><span class="col-type">boolean</span></div>
+    <div class="table-row"><span class="col-name">criado_em</span><span class="col-type">datetime</span></div>
+    <div class="table-row"><span class="col-name">atualizado_em</span><span class="col-type">datetime</span></div>
+  </div>
+
+  <!-- VENDAS -->
+  <div class="table-card">
+    <div class="table-header c-vendas">🛒 vendas</div>
+    <div class="table-row"><span class="col-name">id<span class="badge pk">PK</span></span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">usuario_id<span class="badge fk">FK</span></span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">total</span><span class="col-type">decimal(10,2)</span></div>
+    <div class="table-row"><span class="col-name">forma_pagamento</span><span class="col-type">dinheiro | débito | crédito | pix</span></div>
+    <div class="table-row"><span class="col-name">troco</span><span class="col-type">decimal(10,2)</span></div>
+    <div class="table-row"><span class="col-name">criado_em</span><span class="col-type">datetime</span></div>
+  </div>
+
+  <!-- ITENS_VENDA -->
+  <div class="table-card">
+    <div class="table-header c-itens-venda">🧾 itens_venda</div>
+    <div class="table-row"><span class="col-name">id<span class="badge pk">PK</span></span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">venda_id<span class="badge fk">FK</span></span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">produto_id<span class="badge fk">FK</span></span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">quantidade</span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">preco_unitario</span><span class="col-type">decimal(10,2)</span></div>
+    <div class="table-row"><span class="col-name">subtotal</span><span class="col-type">decimal(10,2)</span></div>
+  </div>
+
+  <!-- PEDIDOS -->
+  <div class="table-card">
+    <div class="table-header c-pedidos">📋 pedidos</div>
+    <div class="table-row"><span class="col-name">id<span class="badge pk">PK</span></span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">fornecedor_id<span class="badge fk">FK</span></span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">usuario_id<span class="badge fk">FK</span></span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">total</span><span class="col-type">decimal(10,2)</span></div>
+    <div class="table-row"><span class="col-name">status</span><span class="col-type">pendente | entregue | cancelado</span></div>
+    <div class="table-row"><span class="col-name">criado_em</span><span class="col-type">datetime</span></div>
+    <div class="table-row"><span class="col-name">entregue_em</span><span class="col-type">datetime</span></div>
+  </div>
+
+  <!-- ITENS_PEDIDO -->
+  <div class="table-card">
+    <div class="table-header c-itens-pedido">📦 itens_pedido</div>
+    <div class="table-row"><span class="col-name">id<span class="badge pk">PK</span></span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">pedido_id<span class="badge fk">FK</span></span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">produto_id<span class="badge fk">FK</span></span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">quantidade</span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">preco_custo</span><span class="col-type">decimal(10,2)</span></div>
+    <div class="table-row"><span class="col-name">subtotal</span><span class="col-type">decimal(10,2)</span></div>
+  </div>
+
+  <!-- MOVIMENTACOES_ESTOQUE -->
+  <div class="table-card">
+    <div class="table-header c-movimentacoes">📊 movimentacoes_estoque</div>
+    <div class="table-row"><span class="col-name">id<span class="badge pk">PK</span></span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">produto_id<span class="badge fk">FK</span></span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">usuario_id<span class="badge fk">FK</span></span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">tipo</span><span class="col-type">entrada | saida</span></div>
+    <div class="table-row"><span class="col-name">quantidade</span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">motivo</span><span class="col-type">venda | pedido | ajuste_manual | perda</span></div>
+    <div class="table-row"><span class="col-name">criado_em</span><span class="col-type">datetime</span></div>
+  </div>
+
+  <!-- FLUXO_CAIXA -->
+  <div class="table-card">
+    <div class="table-header c-fluxo">💰 fluxo_caixa</div>
+    <div class="table-row"><span class="col-name">id<span class="badge pk">PK</span></span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">usuario_id<span class="badge fk">FK</span></span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">tipo</span><span class="col-type">entrada | saida</span></div>
+    <div class="table-row"><span class="col-name">categoria</span><span class="col-type">venda | reposicao | salario | outro</span></div>
+    <div class="table-row"><span class="col-name">valor</span><span class="col-type">decimal(10,2)</span></div>
+    <div class="table-row"><span class="col-name">descricao</span><span class="col-type">text</span></div>
+    <div class="table-row"><span class="col-name">referencia_tipo</span><span class="col-type">venda | pedido | manual</span></div>
+    <div class="table-row"><span class="col-name">referencia_id</span><span class="col-type">integer</span></div>
+    <div class="table-row"><span class="col-name">criado_em</span><span class="col-type">datetime</span></div>
+  </div>
+
+</div>
+
+<!-- RELACIONAMENTOS -->
+<div class="rel-section">
+  <h2>🔗 Relacionamentos entre tabelas</h2>
+  <div class="rel-grid">
+    <div class="rel-card"><div class="rel-icon">👤</div><div class="rel-text"><div class="rel-title">usuarios → vendas</div><div class="rel-desc">Um usuário pode realizar várias vendas. Cada venda pertence a um usuário.</div></div></div>
+    <div class="rel-card"><div class="rel-icon">👤</div><div class="rel-text"><div class="rel-title">usuarios → pedidos</div><div class="rel-desc">Um usuário (gerente) pode criar vários pedidos de reposição.</div></div></div>
+    <div class="rel-card"><div class="rel-icon">👤</div><div class="rel-text"><div class="rel-title">usuarios → movimentacoes_estoque</div><div class="rel-desc">Toda movimentação de estoque registra quem fez a ação.</div></div></div>
+    <div class="rel-card"><div class="rel-icon">🏷️</div><div class="rel-text"><div class="rel-title">categorias → produtos</div><div class="rel-desc">Uma categoria agrupa vários produtos. Ex: "Ferramentas manuais", "Fixadores".</div></div></div>
+    <div class="rel-card"><div class="rel-icon">🏭</div><div class="rel-text"><div class="rel-title">fornecedores → produtos</div><div class="rel-desc">Um fornecedor pode suprir vários produtos. Um produto tem um fornecedor principal.</div></div></div>
+    <div class="rel-card"><div class="rel-icon">🏭</div><div class="rel-text"><div class="rel-title">fornecedores → pedidos</div><div class="rel-desc">Um pedido de reposição é feito para um fornecedor específico.</div></div></div>
+    <div class="rel-card"><div class="rel-icon">🛒</div><div class="rel-text"><div class="rel-title">vendas → itens_venda</div><div class="rel-desc">Uma venda contém um ou mais itens. Cada item registra produto, quantidade e preço no momento da venda.</div></div></div>
+    <div class="rel-card"><div class="rel-icon">📋</div><div class="rel-text"><div class="rel-title">pedidos → itens_pedido</div><div class="rel-desc">Um pedido ao fornecedor contém um ou mais itens (produtos e quantidades solicitadas).</div></div></div>
+    <div class="rel-card"><div class="rel-icon">📦</div><div class="rel-text"><div class="rel-title">produtos → movimentacoes_estoque</div><div class="rel-desc">Todo movimento de estoque de um produto é rastreado: venda, chegada de pedido, ajuste manual ou perda.</div></div></div>
+    <div class="rel-card"><div class="rel-icon">💰</div><div class="rel-text"><div class="rel-title">fluxo_caixa (referencia_tipo + referencia_id)</div><div class="rel-desc">Entradas de venda linkam ao ID da venda. Saídas de pedido linkam ao ID do pedido. Isso mantém o histórico financeiro rastreável.</div></div></div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,39 @@
+services:
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: casa_andrade
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build: ./casa-andrade-api
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - ./casa-andrade-api:/app
+    ports:
+      - "8001:8000"
+    depends_on:
+      - db
+    environment:
+      DATABASE_NAME: casa_andrade
+      DATABASE_USER: postgres
+      DATABASE_PASSWORD: postgres
+      DATABASE_HOST: db
+      DATABASE_PORT: 5432
+
+  frontend:
+    build: ./casa-andrade-web
+    volumes:
+      - ./casa-andrade-web:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+
+volumes:
+  postgres_data:
